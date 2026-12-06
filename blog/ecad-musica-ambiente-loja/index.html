@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E6VHT3XY3V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-E6VHT3XY3V');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ECAD para lojas: quem paga, como é calculado e como regularizar | EcoarPlay</title>
+<meta name="description" content="Guia sobre ECAD para quem toca música na loja: quem precisa pagar, como o valor é calculado (área sonorizada, ramo, UDA), redes de lojas e passo a passo para regularizar.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0a0f1e">
+<link rel="canonical" href="https://ecoarplay.com.br/blog/ecad-musica-ambiente-loja/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="EcoarPlay">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="ECAD para lojas: guia prático">
+<meta property="og:description" content="Quem paga, como o valor é calculado e como regularizar a música ambiente da sua loja.">
+<meta property="og:url" content="https://ecoarplay.com.br/blog/ecad-musica-ambiente-loja/">
+<meta property="og:image" content="https://ecoarplay.com.br/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --roxo:#7c3aed; --ciano:#06b6d4; --escuro:#0a0f1e; --cinza:#64748b;
+  --bg:#ffffff; --fg:#1a1a2e; --muted:#64748b; --card:#f8f9ff; --linha:#e7e9f0;
+}
+body.dark-theme{
+  --roxo:#3b82f6; --ciano:#60a5fa;
+  --bg:#0a0f1e; --fg:#e2e8f0; --muted:#94a3b8; --card:#0d1425; --linha:rgba(255,255,255,.08);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.7;-webkit-font-smoothing:antialiased;}
+a{color:inherit;}
+
+/* ===== NAV ===== */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 48px;border-bottom:1px solid var(--linha);position:sticky;top:0;background:var(--bg);z-index:50;}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.nav-logo img{width:40px;height:40px;border-radius:9px;}
+.nav-logo-text{font-size:20px;font-weight:800;letter-spacing:-.5px;color:var(--fg);}
+.nav-logo-text span{background:linear-gradient(135deg,var(--roxo),var(--ciano));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-links{display:flex;align-items:center;gap:26px;}
+.nav-links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;transition:color .2s;}
+.nav-links a:hover{color:var(--fg);}
+.nav-cta{background:linear-gradient(135deg,var(--roxo),var(--ciano));color:#fff !important;padding:10px 20px;border-radius:10px;font-weight:700;}
+.theme-toggle{background:none;border:1px solid var(--linha);border-radius:9px;width:38px;height:38px;cursor:pointer;font-size:16px;}
+.nav-toggle{display:none;background:none;border:none;font-size:26px;color:var(--fg);cursor:pointer;}
+
+/* ===== CONTAINER ===== */
+.wrap{max-width:780px;margin:0 auto;padding:56px 24px 80px;}
+.wrap-wide{max-width:1080px;}
+
+/* ===== BLOG INDEX ===== */
+.blog-hero{text-align:center;padding:64px 24px 8px;}
+.pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ciano);background:color-mix(in srgb,var(--ciano) 12%,transparent);padding:6px 14px;border-radius:999px;margin-bottom:18px;}
+.blog-hero h1{font-size:clamp(30px,5vw,46px);font-weight:900;letter-spacing:-1.5px;margin:0 0 14px;}
+.blog-hero p{color:var(--muted);font-size:18px;max-width:620px;margin:0 auto;}
+.post-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:26px;margin-top:8px;}
+.post-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--linha);border-radius:16px;overflow:hidden;text-decoration:none;transition:transform .25s,box-shadow .25s;}
+.post-card:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(15,23,42,.16);}
+.post-thumb{height:150px;background:linear-gradient(135deg,var(--roxo),var(--ciano));display:flex;align-items:center;justify-content:center;font-size:46px;}
+.post-body{padding:24px;}
+.post-tag{font-size:12px;font-weight:700;color:var(--ciano);text-transform:uppercase;letter-spacing:.06em;}
+.post-body h2{font-size:20px;font-weight:800;margin:10px 0 10px;line-height:1.3;color:var(--fg);}
+.post-body p{color:var(--muted);font-size:15px;margin:0;}
+.post-meta{margin-top:16px;font-size:13px;color:var(--muted);}
+
+/* ===== ARTIGO ===== */
+.article-head{max-width:780px;margin:0 auto;padding:48px 24px 0;}
+.crumbs{font-size:14px;color:var(--muted);margin-bottom:22px;}
+.crumbs a{color:var(--ciano);text-decoration:none;}
+.article-head h1{font-size:clamp(28px,4.6vw,44px);font-weight:900;letter-spacing:-1.4px;line-height:1.15;margin:0 0 16px;}
+.article-meta{color:var(--muted);font-size:14px;}
+.article-cover{max-width:1080px;margin:32px auto 0;padding:0 24px;}
+.article-cover .band{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--roxo),var(--ciano));}
+article{max-width:780px;margin:0 auto;padding:8px 24px 40px;font-size:17px;}
+article h2{font-size:27px;font-weight:800;letter-spacing:-.6px;margin:42px 0 14px;}
+article h3{font-size:20px;font-weight:700;margin:28px 0 8px;}
+article p{margin:0 0 18px;}
+article ul,article ol{margin:0 0 18px;padding-left:22px;}
+article li{margin-bottom:8px;}
+article a{color:var(--ciano);text-decoration:underline;text-underline-offset:2px;}
+article strong{color:var(--fg);}
+.lead{font-size:19px;color:var(--muted);}
+.nota{background:var(--card);border-left:4px solid var(--ciano);border-radius:8px;padding:16px 18px;margin:24px 0;font-size:15px;color:var(--muted);}
+.faq h3{margin-top:24px;}
+.cta-box{margin:46px 0 0;padding:34px;border-radius:18px;background:linear-gradient(135deg,var(--roxo),var(--ciano));color:#fff;text-align:center;}
+.cta-box h3{font-size:24px;font-weight:800;margin:0 0 10px;color:#fff;}
+.cta-box p{margin:0 0 20px;opacity:.92;}
+.cta-box a{display:inline-block;background:#fff;color:#0a0f1e;font-weight:800;padding:13px 28px;border-radius:11px;text-decoration:none;}
+
+/* ===== FOOTER ===== */
+.foot{border-top:1px solid var(--linha);padding:34px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;color:var(--muted);font-size:14px;}
+.foot-links{display:flex;gap:22px;flex-wrap:wrap;}
+.foot-links a{text-decoration:none;color:var(--muted);}
+.foot-links a:hover{color:var(--fg);}
+
+@media (max-width:760px){
+  .nav{padding:14px 20px;}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;background:var(--bg);border-bottom:1px solid var(--linha);padding:18px 22px;gap:16px;}
+  .nav.open .nav-links{display:flex;}
+  .nav-toggle{display:block;}
+  .wrap{padding:40px 20px 64px;}
+  .foot{padding:28px 20px;flex-direction:column;text-align:center;}
+  .foot-links{justify-content:center;}
+}
+
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "ECAD para lojas: quem paga, como é calculado e como regularizar",
+  "description": "Guia sobre ECAD para quem toca música na loja: quem precisa pagar, como o valor é calculado (área sonorizada, ramo, UDA), redes de lojas e passo a passo para regularizar.",
+  "image": "https://ecoarplay.com.br/og-cover.png",
+  "datePublished": "2026-12-06",
+  "dateModified": "2026-12-06",
+  "inLanguage": "pt-BR",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ecoarplay.com.br/blog/ecad-musica-ambiente-loja/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "EcoarPlay"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "EcoarPlay",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://ecoarplay.com.br/favicon.png"
+    }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Loja pequena precisa pagar ECAD?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Em regra, sim. Qualquer estabelecimento aberto ao público que toque música executa música publicamente. O valor varia conforme a área sonorizada, o ramo de atividade e a região."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quanto custa o ECAD para uma loja?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Não há preço único. O valor depende da área sonorizada, do ramo, do tipo de uso da música e da região, e é calculado em UDAs. O ECAD tem uma calculadora no site para simular."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Se eu pago Spotify ou outro streaming, preciso pagar ECAD?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. A assinatura de streaming é para uso pessoal e não cobre a execução pública no comércio. A obrigação com o ECAD é do estabelecimento."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quem paga o ECAD: a loja ou a empresa de rádio indoor?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A loja. A licença é do estabelecimento que executa a música. A empresa de rádio indoor pode ajudar com assessoria e com o relatório das músicas tocadas."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Rede de lojas pode pagar de forma centralizada?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. O ECAD prevê licenciamento centralizado para redes, segundo o próprio ECAD a partir de 10 estabelecimentos ou 4.000 m² de área sonorizada somada."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="dark-theme">
+<script>(function(){try{if(localStorage.getItem('ecoarplay-theme')==='light')document.body.classList.remove('dark-theme');}catch(e){}})();</script>
+
+<nav class="nav">
+  <a class="nav-logo" href="/">
+    <img src="/favicon.png" alt="EcoarPlay">
+    <span class="nav-logo-text">Ecoar<span>Play</span></span>
+  </a>
+  <button class="nav-toggle" aria-label="Menu" onclick="this.parentElement.classList.toggle('open')">&#9776;</button>
+  <div class="nav-links">
+    <a href="/#paraquem">Para quem</a>
+    <a href="/#plataforma">Produto</a>
+    <a href="/#planos">Planos</a>
+    <a href="/blog/">Blog</a>
+    <a href="/#contato">Contato</a>
+    <a class="nav-cta" href="https://apptst.ecoarplay.com.br/operacao-ecoarplay/login/" target="_blank" rel="noopener">Acessar sistema</a>
+    <button class="theme-toggle" aria-label="Alternar tema" onclick="toggleTheme()">&#127769;</button>
+  </div>
+</nav>
+
+<header class="article-head">
+  <div class="crumbs"><a href="/">Início</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; ECAD para lojas</div>
+  <span class="pill">Direitos &amp; uso</span>
+  <h1>ECAD para lojas: quem paga, como é calculado e como regularizar</h1>
+  <div class="article-meta">Publicado em 6 de dezembro de 2026 &middot; Leitura de ~7 min</div>
+</header>
+
+<div class="article-cover"><div class="band"></div></div>
+
+<article>
+  <p class="lead">Se a sua loja toca música para os clientes, ela precisa estar regularizada no ECAD. Muita gente descobre isso só quando chega a cobrança, ou uma notificação. Este guia explica, sem juridiquês, quem precisa pagar, como o valor é calculado e como regularizar.</p>
+
+  <h2>O que é o ECAD</h2>
+  <p>O ECAD (Escritório Central de Arrecadação e Distribuição) é a instituição que arrecada os direitos autorais pela <strong>execução pública de música</strong> no Brasil e repassa os valores aos compositores, intérpretes, músicos e demais titulares. A base legal é a <strong>Lei de Direitos Autorais (Lei 9.610/1998)</strong>.</p>
+
+  <h2>Minha loja precisa pagar?</h2>
+  <p>Em regra, <strong>sim</strong>. Tocar música em um estabelecimento aberto ao público &mdash; loja, supermercado, farmácia, academia, clínica, restaurante &mdash; é considerado execução pública, mesmo que seja só som ambiente. A obrigação é do <strong>estabelecimento que executa a música</strong>, e não de quem fornece o aparelho ou o serviço de música.</p>
+  <p>Também não importa a fonte: rádio, CD, pendrive ou streaming. Pagar a assinatura de um aplicativo de música não cobre o uso comercial &mdash; explicamos isso no artigo <a href="/blog/usar-spotify-na-loja/">Posso usar Spotify na minha loja?</a></p>
+
+  <h2>Como o valor é calculado</h2>
+  <p>Não existe um preço único. O ECAD usa critérios que personalizam o valor de cada estabelecimento, entre eles:</p>
+  <ul>
+    <li><strong>Área sonorizada</strong> (os metros quadrados onde a música é ouvida);</li>
+    <li><strong>Ramo de atividade</strong> e a <strong>importância da música para o negócio</strong> (uma loja depende menos da música do que uma casa de shows);</li>
+    <li><strong>Tipo de utilização</strong> (música mecânica, como som ambiente, ou ao vivo);</li>
+    <li><strong>Região socioeconômica</strong> onde fica o estabelecimento.</li>
+  </ul>
+  <p>Esses critérios são convertidos em <strong>UDA (Unidade de Direito Autoral)</strong>, a unidade de referência do ECAD. Para som ambiente em comércio, o pagamento costuma ser <strong>mensal</strong>. O próprio ECAD oferece em seu site uma calculadora que simula o valor.</p>
+
+  <h2>Tenho várias lojas. Como fica?</h2>
+  <p>Cada estabelecimento precisa estar regularizado. Para redes maiores, o ECAD permite o <strong>licenciamento centralizado</strong>, que simplifica a gestão &mdash; segundo o próprio ECAD, para redes com mais de 10 estabelecimentos ou com área sonorizada somada de 4.000 m² ou mais.</p>
+
+  <h2>Como regularizar a loja, passo a passo</h2>
+  <ol>
+    <li><strong>Levante as informações:</strong> CNPJ, endereço, ramo de atividade e área sonorizada de cada unidade.</li>
+    <li><strong>Procure o ECAD:</strong> pelos canais de atendimento do próprio ECAD, informando como a música é usada (som ambiente, mecânico).</li>
+    <li><strong>Confira o cálculo:</strong> verifique se a área e a atividade informadas estão corretas, porque elas definem o valor.</li>
+    <li><strong>Mantenha os pagamentos em dia</strong> e guarde os comprovantes.</li>
+  </ol>
+
+  <h2>O que acontece se não pagar</h2>
+  <p>O ECAD pode notificar o estabelecimento e cobrar os valores atrasados, inclusive na Justiça, com correção e encargos. Há decisões judiciais condenando lojas a pagar mensalidades retroativas pela música ambiente executada sem licença. Regularizar antes sai mais barato e evita a dor de cabeça.</p>
+
+  <h2>Como o EcoarPlay ajuda</h2>
+  <ul>
+    <li><strong>Assessoria ECAD:</strong> orientamos o cadastro e a regularização da execução pública. O registro e o pagamento ficam em nome da sua empresa.</li>
+    <li><strong>Relatório de execução:</strong> a plataforma registra as músicas tocadas em cada loja e gera o relatório de execução musical.</li>
+    <li><strong>Curadoria musical:</strong> repertório escolhido para o perfil do seu público, com acervo sempre renovado.</li>
+  </ul>
+  <div class="nota">&#9878;&#65039; Conteúdo informativo, não é orientação jurídica. Regras, critérios e valores do ECAD podem mudar &mdash; confirme as condições atuais diretamente com o ECAD ou com um profissional.</div>
+
+  <h2 class="faq">Perguntas frequentes</h2>
+  <div class="faq">
+    <h3>Loja pequena precisa pagar ECAD?</h3>
+    <p>Em regra, sim. Qualquer estabelecimento aberto ao público que toque música executa música publicamente. O valor varia conforme a área sonorizada, o ramo de atividade e a região.</p>
+    <h3>Quanto custa o ECAD para uma loja?</h3>
+    <p>Não há preço único. O valor depende da área sonorizada, do ramo, do tipo de uso da música e da região, e é calculado em UDAs. O ECAD tem uma calculadora no site para simular.</p>
+    <h3>Se eu pago Spotify ou outro streaming, preciso pagar ECAD?</h3>
+    <p>Sim. A assinatura de streaming é para uso pessoal e não cobre a execução pública no comércio. A obrigação com o ECAD é do estabelecimento.</p>
+    <h3>Quem paga o ECAD: a loja ou a empresa de rádio indoor?</h3>
+    <p>A loja. A licença é do estabelecimento que executa a música. A empresa de rádio indoor pode ajudar com assessoria e com o relatório das músicas tocadas.</p>
+    <h3>Rede de lojas pode pagar de forma centralizada?</h3>
+    <p>Sim. O ECAD prevê licenciamento centralizado para redes, segundo o próprio ECAD a partir de 10 estabelecimentos ou 4.000 m² de área sonorizada somada.</p>
+  </div>
+
+  <div class="cta-box">
+    <h3>Música na loja, do jeito certo</h3>
+    <p>Rádio indoor com curadoria, relatório de execução e assessoria ECAD.</p>
+    <a href="/#contato">Solicitar demonstração gratuita</a>
+  </div>
+</article>
+
+<footer class="foot">
+  <span>&copy; 2026 EcoarPlay &mdash; Tecnologia em Mídias Indoor</span>
+  <div class="foot-links">
+    <a href="/">Início</a>
+    <a href="/blog/">Blog</a>
+    <a href="/#contato">Contato</a>
+    <a href="https://www.youtube.com/@EcoarPlay" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.instagram.com/ecoarplay" target="_blank" rel="noopener">Instagram</a>
+  </div>
+</footer>
+
+<script>
+function toggleTheme(){
+  document.body.classList.toggle('dark-theme');
+  try{ localStorage.setItem('ecoarplay-theme', document.body.classList.contains('dark-theme') ? 'dark' : 'light'); }catch(e){}
+}
+</script>
+</body>
+</html>
