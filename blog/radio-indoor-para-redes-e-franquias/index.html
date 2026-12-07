@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-E6VHT3XY3V"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-E6VHT3XY3V');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rádio indoor para redes e franquias: gestão de várias lojas | EcoarPlay</title>
+<meta name="description" content="Como usar rádio indoor em redes de lojas e franquias: padrão de marca, campanhas para todas as unidades, avisos locais, monitoramento, internet e ECAD.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="theme-color" content="#0a0f1e">
+<link rel="canonical" href="https://ecoarplay.com.br/blog/radio-indoor-para-redes-e-franquias/">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="EcoarPlay">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Rádio indoor para redes e franquias">
+<meta property="og:description" content="Padrão de marca, campanhas para todas as unidades, avisos locais e monitoramento para redes de lojas e franquias.">
+<meta property="og:url" content="https://ecoarplay.com.br/blog/radio-indoor-para-redes-e-franquias/">
+<meta property="og:image" content="https://ecoarplay.com.br/og-cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{
+  --roxo:#7c3aed; --ciano:#06b6d4; --escuro:#0a0f1e; --cinza:#64748b;
+  --bg:#ffffff; --fg:#1a1a2e; --muted:#64748b; --card:#f8f9ff; --linha:#e7e9f0;
+}
+body.dark-theme{
+  --roxo:#3b82f6; --ciano:#60a5fa;
+  --bg:#0a0f1e; --fg:#e2e8f0; --muted:#94a3b8; --card:#0d1425; --linha:rgba(255,255,255,.08);
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{margin:0;font-family:'Segoe UI',system-ui,sans-serif;background:var(--bg);color:var(--fg);line-height:1.7;-webkit-font-smoothing:antialiased;}
+a{color:inherit;}
+
+/* ===== NAV ===== */
+.nav{display:flex;align-items:center;justify-content:space-between;padding:16px 48px;border-bottom:1px solid var(--linha);position:sticky;top:0;background:var(--bg);z-index:50;}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.nav-logo img{width:40px;height:40px;border-radius:9px;}
+.nav-logo-text{font-size:20px;font-weight:800;letter-spacing:-.5px;color:var(--fg);}
+.nav-logo-text span{background:linear-gradient(135deg,var(--roxo),var(--ciano));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+.nav-links{display:flex;align-items:center;gap:26px;}
+.nav-links a{text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;transition:color .2s;}
+.nav-links a:hover{color:var(--fg);}
+.nav-cta{background:linear-gradient(135deg,var(--roxo),var(--ciano));color:#fff !important;padding:10px 20px;border-radius:10px;font-weight:700;}
+.theme-toggle{background:none;border:1px solid var(--linha);border-radius:9px;width:38px;height:38px;cursor:pointer;font-size:16px;}
+.nav-toggle{display:none;background:none;border:none;font-size:26px;color:var(--fg);cursor:pointer;}
+
+/* ===== CONTAINER ===== */
+.wrap{max-width:780px;margin:0 auto;padding:56px 24px 80px;}
+.wrap-wide{max-width:1080px;}
+
+/* ===== BLOG INDEX ===== */
+.blog-hero{text-align:center;padding:64px 24px 8px;}
+.pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ciano);background:color-mix(in srgb,var(--ciano) 12%,transparent);padding:6px 14px;border-radius:999px;margin-bottom:18px;}
+.blog-hero h1{font-size:clamp(30px,5vw,46px);font-weight:900;letter-spacing:-1.5px;margin:0 0 14px;}
+.blog-hero p{color:var(--muted);font-size:18px;max-width:620px;margin:0 auto;}
+.post-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:26px;margin-top:8px;}
+.post-card{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--linha);border-radius:16px;overflow:hidden;text-decoration:none;transition:transform .25s,box-shadow .25s;}
+.post-card:hover{transform:translateY(-4px);box-shadow:0 18px 44px rgba(15,23,42,.16);}
+.post-thumb{height:150px;background:linear-gradient(135deg,var(--roxo),var(--ciano));display:flex;align-items:center;justify-content:center;font-size:46px;}
+.post-body{padding:24px;}
+.post-tag{font-size:12px;font-weight:700;color:var(--ciano);text-transform:uppercase;letter-spacing:.06em;}
+.post-body h2{font-size:20px;font-weight:800;margin:10px 0 10px;line-height:1.3;color:var(--fg);}
+.post-body p{color:var(--muted);font-size:15px;margin:0;}
+.post-meta{margin-top:16px;font-size:13px;color:var(--muted);}
+
+/* ===== ARTIGO ===== */
+.article-head{max-width:780px;margin:0 auto;padding:48px 24px 0;}
+.crumbs{font-size:14px;color:var(--muted);margin-bottom:22px;}
+.crumbs a{color:var(--ciano);text-decoration:none;}
+.article-head h1{font-size:clamp(28px,4.6vw,44px);font-weight:900;letter-spacing:-1.4px;line-height:1.15;margin:0 0 16px;}
+.article-meta{color:var(--muted);font-size:14px;}
+.article-cover{max-width:1080px;margin:32px auto 0;padding:0 24px;}
+.article-cover .band{height:8px;border-radius:8px;background:linear-gradient(90deg,var(--roxo),var(--ciano));}
+article{max-width:780px;margin:0 auto;padding:8px 24px 40px;font-size:17px;}
+article h2{font-size:27px;font-weight:800;letter-spacing:-.6px;margin:42px 0 14px;}
+article h3{font-size:20px;font-weight:700;margin:28px 0 8px;}
+article p{margin:0 0 18px;}
+article ul,article ol{margin:0 0 18px;padding-left:22px;}
+article li{margin-bottom:8px;}
+article a{color:var(--ciano);text-decoration:underline;text-underline-offset:2px;}
+article strong{color:var(--fg);}
+.lead{font-size:19px;color:var(--muted);}
+.nota{background:var(--card);border-left:4px solid var(--ciano);border-radius:8px;padding:16px 18px;margin:24px 0;font-size:15px;color:var(--muted);}
+.faq h3{margin-top:24px;}
+.cta-box{margin:46px 0 0;padding:34px;border-radius:18px;background:linear-gradient(135deg,var(--roxo),var(--ciano));color:#fff;text-align:center;}
+.cta-box h3{font-size:24px;font-weight:800;margin:0 0 10px;color:#fff;}
+.cta-box p{margin:0 0 20px;opacity:.92;}
+.cta-box a{display:inline-block;background:#fff;color:#0a0f1e;font-weight:800;padding:13px 28px;border-radius:11px;text-decoration:none;}
+
+/* ===== FOOTER ===== */
+.foot{border-top:1px solid var(--linha);padding:34px 48px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px;color:var(--muted);font-size:14px;}
+.foot-links{display:flex;gap:22px;flex-wrap:wrap;}
+.foot-links a{text-decoration:none;color:var(--muted);}
+.foot-links a:hover{color:var(--fg);}
+
+@media (max-width:760px){
+  .nav{padding:14px 20px;}
+  .nav-links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:flex-start;background:var(--bg);border-bottom:1px solid var(--linha);padding:18px 22px;gap:16px;}
+  .nav.open .nav-links{display:flex;}
+  .nav-toggle{display:block;}
+  .wrap{padding:40px 20px 64px;}
+  .foot{padding:28px 20px;flex-direction:column;text-align:center;}
+  .foot-links{justify-content:center;}
+}
+
+</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": "Rádio indoor para redes e franquias: o mesmo som da marca em todas as lojas",
+  "description": "Como usar rádio indoor em redes de lojas e franquias: padrão de marca, campanhas para todas as unidades, avisos locais, monitoramento, internet e ECAD.",
+  "image": "https://ecoarplay.com.br/og-cover.png",
+  "datePublished": "2026-12-07",
+  "dateModified": "2026-12-07",
+  "inLanguage": "pt-BR",
+  "mainEntityOfPage": {
+    "@type": "WebPage",
+    "@id": "https://ecoarplay.com.br/blog/radio-indoor-para-redes-e-franquias/"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "EcoarPlay"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "EcoarPlay",
+    "logo": {
+      "@type": "ImageObject",
+      "url": "https://ecoarplay.com.br/favicon.png"
+    }
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Quanto custa uma rádio indoor para redes e franquias?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "O valor é por terminal ativo, com faixas por quantidade de terminais e planos mensal, anual e licença perpétua. Fale conosco para receber uma proposta para a sua rede."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Cada loja pode ter uma programação diferente?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. Cada unidade pode ter estilos musicais por horário, campanhas e avisos próprios, e também receber o conteúdo enviado para toda a rede."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "A franqueadora consegue ver o que tocou em cada unidade?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sim. O painel mostra o histórico de execução por loja e por período e o status de cada player em tempo real."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "O que cada loja precisa ter?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Um computador com Windows ligado ao sistema de som e acesso à internet para receber a programação."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Quem paga o ECAD numa franquia?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "A licença é de cada estabelecimento que executa a música. O EcoarPlay oferece assessoria para o cadastro e gera o relatório de execução de cada unidade."
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body class="dark-theme">
+<script>(function(){try{if(localStorage.getItem('ecoarplay-theme')==='light')document.body.classList.remove('dark-theme');}catch(e){}})();</script>
+
+<nav class="nav">
+  <a class="nav-logo" href="/">
+    <img src="/favicon.png" alt="EcoarPlay">
+    <span class="nav-logo-text">Ecoar<span>Play</span></span>
+  </a>
+  <button class="nav-toggle" aria-label="Menu" onclick="this.parentElement.classList.toggle('open')">&#9776;</button>
+  <div class="nav-links">
+    <a href="/#paraquem">Para quem</a>
+    <a href="/#plataforma">Produto</a>
+    <a href="/#planos">Planos</a>
+    <a href="/blog/">Blog</a>
+    <a href="/#contato">Contato</a>
+    <a class="nav-cta" href="https://app.ecoarplay.com.br/operacao-ecoarplay/login/" target="_blank" rel="noopener">Acessar sistema</a>
+    <button class="theme-toggle" aria-label="Alternar tema" onclick="toggleTheme()">&#127769;</button>
+  </div>
+</nav>
+
+<header class="article-head">
+  <div class="crumbs"><a href="/">Início</a> &rsaquo; <a href="/blog/">Blog</a> &rsaquo; Rádio indoor para redes e franquias</div>
+  <span class="pill">Segmentos</span>
+  <h1>Rádio indoor para redes e franquias: o mesmo som da marca em todas as lojas</h1>
+  <div class="article-meta">Publicado em 7 de dezembro de 2026 &middot; Leitura de ~7 min</div>
+</header>
+
+<div class="article-cover"><div class="band"></div></div>
+
+<article>
+  <p class="lead">Quem cuida de uma rede de lojas ou de uma franquia conhece o problema: em cada unidade o som é escolhido por quem abre a loja. Uma toca rádio FM, outra usa o celular do gerente, a terceira fica em silêncio. A campanha que a marca preparou para o mês chega a algumas lojas e não chega a outras. A rádio indoor resolve isso com um único painel para a rede inteira, sem tirar a autonomia de cada unidade.</p>
+
+  <h2>O que muda quando a rede tem uma rádio própria</h2>
+  <p>Rádio indoor é a programação de áudio da sua marca: <strong>música ambiente</strong> escolhida para o seu público, intercalada com <strong>campanhas</strong>, <strong>mensagens institucionais</strong> e <strong>avisos</strong>. Numa rede, a diferença está na gestão centralizada. A programação é montada uma vez, na web, e cada player instalado nas lojas baixa o que precisa e toca no horário definido.</p>
+  <ul>
+    <li><strong>Padrão de marca:</strong> o cliente encontra o mesmo clima sonoro em qualquer unidade, assim como encontra a mesma fachada e o mesmo uniforme.</li>
+    <li><strong>Campanha no ar no mesmo dia:</strong> o lançamento ou a liquidação começa em todas as lojas ao mesmo tempo, com data de início e de fim.</li>
+    <li><strong>Menos trabalho na ponta:</strong> o gerente não precisa escolher música nem lembrar de anunciar a promoção. O som funciona sozinho.</li>
+    <li><strong>Controle:</strong> a franqueadora sabe o que tocou em cada unidade e se o player está funcionando.</li>
+  </ul>
+
+  <h2>Centralizar sem engessar: o que é da rede e o que é da loja</h2>
+  <p>Uma boa rádio para redes trabalha em camadas. Vale definir desde o início o que a matriz decide e o que fica com cada unidade.</p>
+  <h3>O que normalmente fica com a rede</h3>
+  <ul>
+    <li>Os <strong>estilos musicais por faixa de horário</strong>, que dão a identidade sonora da marca.</li>
+    <li>As <strong>campanhas nacionais</strong>: lançamentos de coleção, datas comerciais, liquidações e programa de fidelidade.</li>
+    <li>As <strong>mensagens institucionais</strong>: cartão da loja, aplicativo, canais de atendimento, valores da marca.</li>
+  </ul>
+  <h3>O que pode ficar com cada unidade</h3>
+  <ul>
+    <li><strong>Campanhas locais:</strong> a promoção de inauguração, a parceria com o shopping, a ação de uma cidade específica.</li>
+    <li><strong>Avisos do dia a dia:</strong> fechamento da loja, chamada de funcionário, aviso do estacionamento.</li>
+    <li><strong>Horários de funcionamento</strong> diferentes, como loja de rua e loja de shopping.</li>
+  </ul>
+  <p>No EcoarPlay, a rede pode liberar o acesso de um <strong>facilitador</strong> por unidade, para que a própria loja dispare os avisos dela, enquanto a programação principal continua sob controle da matriz.</p>
+
+  <h2>Como montar a programação de uma rede, passo a passo</h2>
+  <ol>
+    <li><strong>Defina a identidade sonora.</strong> Escolha dois ou três estilos que combinam com o público da marca e distribua por horário: algo mais leve na abertura, mais ritmo no pico de movimento, mais calmo no fim do dia.</li>
+    <li><strong>Mapeie as diferenças entre as unidades.</strong> Lojas de shopping, de rua, de cidades diferentes ou de formatos diferentes podem pedir grades um pouco diferentes. Anote isso antes de cadastrar as campanhas.</li>
+    <li><strong>Monte o calendário de campanhas.</strong> Liste as datas comerciais dos próximos meses e prepare os spots com duas a quatro semanas de antecedência. Cada campanha entra com data de início e de fim e sai sozinha quando acaba.</li>
+    <li><strong>Defina a frequência.</strong> Uma campanha a cada 15 ou 20 minutos costuma ser suficiente. Mais do que isso cansa o cliente e principalmente a equipe da loja, que ouve a programação o dia inteiro.</li>
+    <li><strong>Libere os avisos locais.</strong> Grave os avisos que toda loja usa (fechamento, chamada de funcionário) e deixe cada unidade disparar quando precisar.</li>
+    <li><strong>Acompanhe e ajuste.</strong> Confira no painel o que tocou em cada loja e revise a grade a cada mês, junto com o calendário comercial.</li>
+  </ol>
+
+  <h2>Campanhas para toda a rede de uma vez</h2>
+  <p>O maior ganho para franquias é a velocidade. Em vez de mandar um arquivo por e-mail e torcer para cada loja colocar para tocar, a campanha é cadastrada uma vez e enviada para as unidades escolhidas: a rede inteira ou só as lojas onde ela faz sentido. As mensagens institucionais podem ir para <strong>todas as unidades da rede com um clique</strong>, e uma loja nova que entra na rede já recebe esse conteúdo.</p>
+  <p>Para produzir os áudios, o <a href="/#criador">Criador de Áudios</a> transforma o texto em spot com locução e trilha, e o áudio aprovado entra direto na programação. Se a rede precisar de um áudio só, há também o <a href="/#avulso">spot avulso</a>, por R$ 24,90 por áudio de até 500 caracteres.</p>
+
+  <h2>Saber o que está tocando em cada unidade</h2>
+  <p>Numa rede, o problema mais comum não é a música errada, e sim a loja muda: o computador desligado, o cabo do som solto, a internet fora. Por isso o monitoramento é tão importante quanto a programação. No painel do EcoarPlay, você vê:</p>
+  <ul>
+    <li>quais players estão <strong>online, offline ou fora do horário</strong> de funcionamento;</li>
+    <li>o <strong>último contato</strong> e a versão do player de cada unidade;</li>
+    <li>o <strong>histórico do que tocou</strong>, loja por loja, por período, com execuções por estilo, por campanha e por filial.</li>
+  </ul>
+  <p>Esse histórico também ajuda na conversa com fornecedores e parceiros que patrocinam campanhas: dá para mostrar onde e quantas vezes o áudio foi executado.</p>
+
+  <h2>E se a internet de uma loja cair?</h2>
+  <p>Com dezenas de unidades, sempre haverá alguma com a conexão instável. O player do EcoarPlay baixa as músicas e os spots para o computador da loja e <strong>continua tocando mesmo sem internet</strong>. Quando a conexão volta, ele busca sozinho o que mudou. O player também liga junto com o Windows e se atualiza sozinho, o que reduz a dependência da equipe da loja.</p>
+
+  <h2>Direitos autorais (ECAD) em redes de lojas</h2>
+  <p>Tocar música em loja é execução pública e exige licença do ECAD. Numa rede, um ponto importante: <strong>a licença é de cada estabelecimento</strong> que executa a música, e o valor considera características de cada unidade, como a área sonorizada. Ou seja, a regularização precisa cobrir todas as lojas, inclusive as franqueadas.</p>
+  <p>O EcoarPlay oferece <strong>assessoria ECAD</strong> para orientar o cadastro e a regularização, e a plataforma gera o <strong>relatório de execução musical</strong> de cada unidade. Explicamos o assunto em detalhe no guia <a href="/blog/ecad-musica-ambiente-loja/">ECAD para lojas</a>. E se alguma unidade ainda usa streaming pessoal, vale ler <a href="/blog/usar-spotify-na-loja/">Posso usar Spotify na minha loja?</a></p>
+
+  <h2>Checklist para levar a rádio indoor à sua rede</h2>
+  <ul>
+    <li>Um computador com Windows em cada unidade, ligado ao sistema de som.</li>
+    <li>Identidade sonora definida: estilos por horário.</li>
+    <li>Calendário de campanhas dos próximos dois ou três meses.</li>
+    <li>Lista do que é da rede e do que é de cada loja.</li>
+    <li>Responsável por unidade para os avisos locais.</li>
+    <li>Licença do ECAD em dia em cada estabelecimento.</li>
+  </ul>
+  <p>Se a sua empresa atende outras marcas, também é possível usar a plataforma como <strong>revenda</strong>, com a sua própria operação de rádio indoor. Veja <a href="/#paraquem">para quem é o EcoarPlay</a>.</p>
+
+  <h2 class="faq">Perguntas frequentes</h2>
+  <div class="faq">
+    <h3>Quanto custa uma rádio indoor para redes e franquias?</h3>
+    <p>O valor é por terminal ativo, com faixas por quantidade de terminais e planos mensal, anual e licença perpétua. Fale conosco para receber uma proposta para a sua rede.</p>
+    <h3>Cada loja pode ter uma programação diferente?</h3>
+    <p>Sim. Cada unidade pode ter estilos musicais por horário, campanhas e avisos próprios, e também receber o conteúdo enviado para toda a rede.</p>
+    <h3>A franqueadora consegue ver o que tocou em cada unidade?</h3>
+    <p>Sim. O painel mostra o histórico de execução por loja e por período e o status de cada player em tempo real.</p>
+    <h3>O que cada loja precisa ter?</h3>
+    <p>Um computador com Windows ligado ao sistema de som e acesso à internet para receber a programação.</p>
+    <h3>Quem paga o ECAD numa franquia?</h3>
+    <p>A licença é de cada estabelecimento que executa a música. O EcoarPlay oferece assessoria para o cadastro e gera o relatório de execução de cada unidade.</p>
+  </div>
+
+  <div class="cta-box">
+    <h3>Leve a rádio indoor para toda a sua rede</h3>
+    <p>Um painel para todas as unidades, campanhas no ar no mesmo dia e o mesmo som da marca em cada loja.</p>
+    <a href="/#contato">Solicitar demonstração gratuita</a>
+  </div>
+</article>
+
+<footer class="foot">
+  <span>&copy; 2026 EcoarPlay &mdash; Tecnologia em Mídias Indoor</span>
+  <div class="foot-links">
+    <a href="/">Início</a>
+    <a href="/blog/">Blog</a>
+    <a href="/#contato">Contato</a>
+    <a href="https://www.youtube.com/@EcoarPlay" target="_blank" rel="noopener">YouTube</a>
+    <a href="https://www.linkedin.com/company/ecoarplay/" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+</footer>
+
+<script>
+function toggleTheme(){
+  document.body.classList.toggle('dark-theme');
+  try{ localStorage.setItem('ecoarplay-theme', document.body.classList.contains('dark-theme') ? 'dark' : 'light'); }catch(e){}
+}
+</script>
+</body>
+</html>
