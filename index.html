@@ -537,6 +537,7 @@ td.n{font-variant-numeric:tabular-nums;white-space:nowrap}
 .chip span{color:var(--muted);font-weight:400}
 .form{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-win);padding:clamp(20px,3vw,32px);display:grid;gap:14px;box-shadow:var(--shadow)}
 .form .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.form .tel{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px}
 .form label{display:grid;gap:6px;font-size:14px;font-weight:600}
 .form input,.form select,.form textarea{font:400 16px var(--f);color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:var(--r-ctl);padding:12px 14px;width:100%}
 .form textarea{min-height:110px;resize:vertical}
@@ -1068,6 +1069,10 @@ footer{border-top:1px solid var(--line);padding-block:40px calc(40px + env(safe-
           <label for="f_empresa">Empresa<input id="f_empresa" type="text" autocomplete="organization"></label>
           <label for="f_term">Quantas unidades?<input id="f_term" type="text" inputmode="numeric"></label>
         </div>
+        <div class="tel">
+          <label for="f_ddd">DDD<input id="f_ddd" type="text" inputmode="numeric" autocomplete="tel-area-code" maxlength="2" placeholder="47"></label>
+          <label for="f_tel">Telefone / WhatsApp<input id="f_tel" type="tel" inputmode="numeric" autocomplete="tel-local" maxlength="11" placeholder="99999-9999"></label>
+        </div>
         <label for="f_uso">O que você procura?
           <select id="f_uso">
             <option value="">Escolha uma opção</option>
@@ -1242,15 +1247,19 @@ function enviarLead(){
   var v = function(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; };
   var nome = v('f_nome'), email = v('f_email'), empresa = v('f_empresa');
   var uso = v('f_uso'), term = v('f_term'), msg = v('f_msg'), hp = v('f_site');
+  var ddd = v('f_ddd').replace(/\D/g,''), tel = v('f_tel').replace(/\D/g,'');
   var fb = document.getElementById('f_feedback');
   if (!nome || !email){ fb.style.color = 'var(--rose)'; fb.textContent = 'Preencha ao menos o nome e o e-mail.'; return; }
+  if ((ddd || tel) && (ddd.length !== 2 || tel.length < 8 || tel.length > 9)){ fb.style.color = 'var(--rose)'; fb.textContent = 'Confira o telefone: DDD com 2 números e telefone com 8 ou 9.'; return; }
+  var telefone = tel ? '(' + ddd + ') ' + tel.slice(0, tel.length - 4) + '-' + tel.slice(-4) : '';
+  var msgEnvio = telefone ? 'Telefone/WhatsApp: ' + telefone + '\n\n' + (msg || '-') : msg;
   fb.style.color = 'var(--muted)'; fb.textContent = 'Enviando…';
-  fetch(API_CONTATO, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ nome:nome, email:email, empresa:empresa, uso:uso, terminais:term, mensagem:msg, website:hp }) })
+  fetch(API_CONTATO, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ nome:nome, email:email, empresa:empresa, telefone:telefone, uso:uso, terminais:term, mensagem:msgEnvio, website:hp }) })
   .then(function(r){
     if (!r.ok) throw new Error('http ' + r.status);
     fb.style.color = 'var(--mint)'; fb.textContent = 'Mensagem enviada. Em breve entraremos em contato.';
     medir('generate_lead', { metodo: 'formulario', interesse: uso || 'nao informado' });
-    ['f_nome','f_email','f_empresa','f_term','f_msg'].forEach(function(id){ document.getElementById(id).value = ''; });
+    ['f_nome','f_email','f_empresa','f_term','f_ddd','f_tel','f_msg'].forEach(function(id){ document.getElementById(id).value = ''; });
     document.getElementById('f_uso').selectedIndex = 0;
   }).catch(function(){
     fb.style.color = 'var(--rose)';
