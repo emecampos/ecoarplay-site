@@ -110,6 +110,7 @@
         { "@type": "Question", "name": "Quanto custa um spot para loja?", "acceptedAnswer": { "@type": "Answer", "text": "Um spot avulso custa R$ 24,90 por áudio de até 500 caracteres, sem assinatura. Para quem usa a rádio, os planos do Criador de Áudios começam em R$ 69,90 por mês com 10 créditos." } },
         { "@type": "Question", "name": "O player funciona sem internet?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. O player baixa as músicas e os spots para o computador da loja e continua tocando se a internet cair. Quando a conexão volta, ele busca as novidades sozinho." } },
         { "@type": "Question", "name": "O que preciso ter na loja?", "acceptedAnswer": { "@type": "Answer", "text": "Um computador com Windows ou Linux ligado ao sistema de som e acesso à internet para receber a programação." } },
+        { "@type": "Question", "name": "Tem teste grátis?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. Você testa o EcoarPlay na sua loja, sem custo e sem compromisso, antes de contratar." } },
         { "@type": "Question", "name": "Dá para ter uma programação diferente em cada unidade?", "acceptedAnswer": { "@type": "Answer", "text": "Sim. Cada unidade pode ter estilos musicais por horário, campanhas e avisos próprios, e também receber institucionais enviados para toda a rede de uma vez." } }
       ]
     }
@@ -600,8 +601,8 @@ footer{border-top:1px solid var(--line);padding-block:40px calc(40px + env(safe-
       <div class="hero-side">
         <p class="lead">Rádio indoor para o varejo. Som ambiente, ofertas e avisos programados por loja e por horário, e áudios prontos a partir de um texto. Tudo gerenciado pela web, com player próprio em cada unidade.</p>
         <div class="cta-row">
-          <a class="btn btn-pri" href="#contato">Agendar demonstração gratuita</a>
-          <a class="btn btn-sec" href="#plataforma">Ver a plataforma</a>
+          <a class="btn btn-pri" href="#contato" data-interesse="Quero fazer um teste grátis">Testar grátis</a>
+          <a class="btn btn-sec" href="#contato" data-interesse="Quero agendar uma demonstração">Agendar demonstração</a>
         </div>
       </div>
     </div>
@@ -1042,6 +1043,7 @@ footer{border-top:1px solid var(--line);padding-block:40px calc(40px + env(safe-
         <details><summary>Quanto custa um spot para loja?</summary><p>Um spot avulso custa R$ 24,90 por áudio de até 500 caracteres, sem assinatura. Para quem usa a rádio, os planos do Criador de Áudios começam em R$ 69,90 por mês com 10 créditos.</p></details>
         <details><summary>O player funciona sem internet?</summary><p>Sim. O player baixa as músicas e os spots para o computador da loja e continua tocando se a internet cair. Quando a conexão volta, ele busca as novidades sozinho.</p></details>
         <details><summary>O que preciso ter na loja?</summary><p>Um computador com Windows ou Linux ligado ao sistema de som e acesso à internet para receber a programação.</p></details>
+        <details><summary>Tem teste grátis?</summary><p>Sim. Você testa o EcoarPlay na sua loja, sem custo e sem compromisso, antes de contratar. Peça pelo formulário abaixo ou pelo WhatsApp.</p></details>
         <details><summary>Dá para ter uma programação diferente em cada unidade?</summary><p>Sim. Cada unidade pode ter estilos musicais por horário, campanhas e avisos próprios, e também receber institucionais enviados para toda a rede de uma vez.</p></details>
       </div>
     </div>
@@ -1076,6 +1078,8 @@ footer{border-top:1px solid var(--line);padding-block:40px calc(40px + env(safe-
         <label for="f_uso">O que você procura?
           <select id="f_uso">
             <option value="">Escolha uma opção</option>
+            <option>Quero fazer um teste grátis</option>
+            <option>Quero agendar uma demonstração</option>
             <option>Uso próprio nas minhas lojas/unidades</option>
             <option>Quero revender / oferecer como serviço</option>
             <option>Criador de Áudios</option>
@@ -1239,6 +1243,15 @@ document.addEventListener('click', function(e){
   var sec = a.closest('section'); var origem = a.classList.contains('wa-float') ? 'botao_flutuante' : (sec && sec.id ? sec.id : 'outro');
   medir('generate_lead', { metodo: 'whatsapp', origem: origem });
   medir('clique_whatsapp', { origem: origem });
+});
+
+// ===== Botões que já escolhem o assunto do formulário =====
+document.querySelectorAll('[data-interesse]').forEach(function(a){
+  a.addEventListener('click', function(){
+    var sel = document.getElementById('f_uso'), val = a.getAttribute('data-interesse');
+    for (var k = 0; k < sel.options.length; k++) if (sel.options[k].text === val) sel.selectedIndex = k;
+    medir('clique_cta', { acao: val });
+  });
 });
 
 // ===== Formulário -> backend (SMTP) =====
