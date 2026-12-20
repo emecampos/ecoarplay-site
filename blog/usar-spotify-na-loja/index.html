@@ -195,7 +195,7 @@ article strong{color:var(--fg);}
   <h2>A forma correta: rádio indoor profissional</h2>
   <p>Para o ponto de venda, o caminho seguro é usar uma solução de <strong>rádio indoor</strong> feita para isso. Em vez de improvisar com uma conta doméstica, você passa a ter:</p>
   <ul>
-    <li>Liberdade para usar as mídias de parceiros de conteúdo ou o seu próprio acervo, <strong>sem anúncios de terceiros</strong>;</li>
+    <li>Curadoria musical pensada para o seu ambiente, <strong>sem anúncios de terceiros</strong>;</li>
     <li><strong>Programação por horário</strong> e campanhas sonoras (ofertas, avisos) automáticas;</li>
     <li><strong>Estabilidade</strong> &mdash; um player dedicado que toca o dia inteiro sem depender do seu celular;</li>
     <li>Gestão centralizada quando você tem <strong>várias unidades</strong>.</li>
@@ -222,7 +222,7 @@ article strong{color:var(--fg);}
 </article>
 
 <footer class="foot">
-  <span>&copy; 2026 EcoarPlay &mdash; Tecnologia em Mídias Indoor</span>
+  <span>&copy; <span id="anoAtual">2026</span> EcoarPlay &mdash; Tecnologia em Mídias Indoor</span>
   <div class="foot-links">
     <a href="/">Início</a>
     <a href="/blog/">Blog</a>
@@ -233,6 +233,7 @@ article strong{color:var(--fg);}
 </footer>
 
 <script>
+try{document.getElementById('anoAtual').textContent=new Date().getFullYear();}catch(e){}
 function toggleTheme(){
   document.body.classList.toggle('dark-theme');
   try{ localStorage.setItem('ecoarplay-theme', document.body.classList.contains('dark-theme') ? 'dark' : 'light'); }catch(e){}

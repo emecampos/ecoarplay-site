@@ -231,7 +231,7 @@ article strong{color:var(--fg);}
 </article>
 
 <footer class="foot">
-  <span>© 2026 EcoarPlay — Tecnologia em Mídias Indoor</span>
+  <span>© <span id="anoAtual">2026</span> EcoarPlay — Tecnologia em Mídias Indoor</span>
   <div class="foot-links">
     <a href="/">Início</a>
     <a href="/blog/">Blog</a>
@@ -242,6 +242,7 @@ article strong{color:var(--fg);}
 </footer>
 
 <script>
+try{document.getElementById('anoAtual').textContent=new Date().getFullYear();}catch(e){}
 function toggleTheme(){
   document.body.classList.toggle('dark-theme');
   try{ localStorage.setItem('ecoarplay-theme', document.body.classList.contains('dark-theme') ? 'dark' : 'light'); }catch(e){}
