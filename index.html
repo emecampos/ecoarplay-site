@@ -422,6 +422,9 @@ section{scroll-margin-top:72px}
 .barra i{display:block;height:100%;width:0;background:var(--sky-2)}
 .tempo{font-size:14px;color:var(--band-muted)}
 .ouvir-nota{font-size:13px;color:var(--band-muted)}
+.ouvir.produzidos{margin-top:clamp(40px,6vw,64px)}
+.faixas-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media (max-width:900px){ .faixas-grid{grid-template-columns:1fr} }
 .formatos{margin-top:clamp(40px,6vw,64px)}
 .formatos h3{font-size:22px;font-weight:800;margin-bottom:16px}
 .tbl-wrap{overflow-x:auto;border:1px solid var(--band-line);border-radius:12px}
@@ -847,6 +850,28 @@ footer{border-top:1px solid var(--line);padding-block:40px calc(40px + env(safe-
           <span class="tempo num">0:00</span>
         </div>
         <p class="ouvir-nota">Amostras só com a voz. No áudio final entram também a trilha e as vinhetas do formato escolhido.</p>
+      </div>
+    </div>
+
+    <div class="ouvir produzidos">
+      <h3>Exemplos de áudios produzidos a partir de texto</h3>
+      <p class="ouvir-txt">Áudios finais, do jeito que tocam na loja: alguém escreveu o texto no Criador e recebeu o áudio pronto, com locução, trilha e vinhetas.</p>
+      <div class="faixas-grid">
+        <div class="faixa" data-audio="assets/audio/exemplo-spot-criador.mp3">
+          <button type="button" class="tocar" aria-label="Ouvir o exemplo de spot"><svg viewBox="0 0 24 24" class="i-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+          <div class="faixa-info"><b>Spot</b><span class="faixa-sub">Locução com trilha e vinhetas</span><div class="barra"><i></i></div></div>
+          <span class="tempo num">0:00</span>
+        </div>
+        <div class="faixa" data-audio="assets/audio/exemplo-vinheta-1.mp3">
+          <button type="button" class="tocar" aria-label="Ouvir o primeiro exemplo de vinheta"><svg viewBox="0 0 24 24" class="i-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+          <div class="faixa-info"><b>Vinheta</b><span class="faixa-sub">Assinatura curta da marca</span><div class="barra"><i></i></div></div>
+          <span class="tempo num">0:00</span>
+        </div>
+        <div class="faixa" data-audio="assets/audio/exemplo-vinheta-2.mp3">
+          <button type="button" class="tocar" aria-label="Ouvir o segundo exemplo de vinheta"><svg viewBox="0 0 24 24" class="i-play"><path d="M8 5v14l11-7z"/></svg><svg viewBox="0 0 24 24" class="i-pause"><path d="M6 5h4v14H6zM14 5h4v14h-4z"/></svg></button>
+          <div class="faixa-info"><b>Vinheta, outra versão</b><span class="faixa-sub">Outra versão de assinatura da marca</span><div class="barra"><i></i></div></div>
+          <span class="tempo num">0:00</span>
+        </div>
       </div>
     </div>
 
