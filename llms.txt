@@ -1,0 +1,41 @@
+# EcoarPlay
+
+> Rádio indoor para lojas e redes no Brasil: música ambiente com curadoria, spots, ofertas e avisos programados por loja e por horário, gerenciados pela web, com player próprio para Windows e Linux. Produto da ecSys (Timbó, SC).
+
+## O que é
+- Plataforma de rádio indoor (rádio corporativa) para estabelecimentos comerciais: supermercados, farmácias, academias, lojas e franquias, clínicas e atendimento ao público, restaurantes e concessionárias.
+- Programação por estilo musical e faixa de horário, campanhas com início e fim, institucionais para toda a rede, avisos e chamadas de funcionários e do estacionamento.
+- Monitoramento de cada player (online, offline, fora do horário) e relatório de execução musical para o ECAD.
+- O player baixa o conteúdo e continua tocando sem internet; atualiza-se sozinho.
+- Uso próprio (redes, franquias) ou revenda (agências, integradores), com gestão de vários clientes.
+
+## Criador de Áudios
+- O cliente escreve o texto e recebe o áudio pronto com locução, trilha e vinhetas, nos formatos Spot, Vinheta, Teaser, Aviso e Só voz.
+- Planos: Áudios 10 (R$ 69,90/mês), Áudios 30 (R$ 149,90), Áudios 100 (R$ 349,90), Áudios 300 (R$ 749,90). 1 crédito = até 500 caracteres.
+- Spot avulso, sem assinatura: R$ 24,90 por áudio de até 500 caracteres, entrega em até 1 dia útil.
+
+## Serviços
+- Curadoria musical: escolha do estilo, seleção das músicas e gerenciamento para manter a qualidade sonora.
+- Assessoria ECAD: orientação para cadastro e regularização da execução pública de música (o licenciamento é do estabelecimento).
+
+## Planos da plataforma
+- Valor por terminal ativo, por faixa de terminais (mensal, anual, licença perpétua). Teste grátis e demonstração disponíveis.
+
+## Páginas
+- [Página inicial](https://ecoarplay.com.br/)
+- [Dúvidas frequentes](https://ecoarplay.com.br/#duvidas)
+- [Planos](https://ecoarplay.com.br/#planos)
+- [Criador de Áudios](https://ecoarplay.com.br/#criador)
+- [Blog](https://ecoarplay.com.br/blog/)
+- [Rádio indoor para supermercado](https://ecoarplay.com.br/blog/radio-indoor-para-supermercado/)
+- [Rádio indoor para farmácia](https://ecoarplay.com.br/blog/radio-indoor-para-farmacia/)
+- [Rádio indoor para academia](https://ecoarplay.com.br/blog/radio-indoor-para-academia/)
+- [Rádio indoor para concessionária](https://ecoarplay.com.br/blog/radio-indoor-para-concessionaria/)
+- [ECAD para lojas](https://ecoarplay.com.br/blog/ecad-musica-ambiente-loja/)
+- [Posso usar Spotify na loja?](https://ecoarplay.com.br/blog/usar-spotify-na-loja/)
+- [Como fazer um spot para loja](https://ecoarplay.com.br/blog/como-fazer-spot-para-loja/)
+
+## Contato
+- WhatsApp e celular: (47) 93384-9494
+- E-mail: contato@ecoarplay.com.br
+- Empresa: ecSys (https://ecsys.com.br), CNPJ 64.635.502/0001-71, Timbó, Santa Catarina. Atende todo o Brasil.

@@ -40,6 +40,7 @@
 {
   "@context": "https://schema.org",
   "@graph": [
+    { "@type": "WebSite", "@id": "https://ecoarplay.com.br/#site", "url": "https://ecoarplay.com.br/", "name": "EcoarPlay", "inLanguage": "pt-BR", "publisher": { "@id": "https://ecoarplay.com.br/#org" } },
     {
       "@type": "Organization",
       "@id": "https://ecoarplay.com.br/#org",
@@ -50,7 +51,7 @@
       "image": "https://ecoarplay.com.br/og-cover-novo.png",
       "description": "Rádio indoor e rádio corporativa para lojas e redes: som ambiente com curadoria musical, spots, ofertas e chamadas programados por horário e unidade, criação de spots com locução e assessoria ECAD. Atende supermercados, farmácias, academias, lojas, clínicas e restaurantes.",
       "email": "contato@ecoarplay.com.br",
-      "parentOrganization": { "@type": "Organization", "name": "ecSys", "url": "https://ecsys.com.br/" },
+      "parentOrganization": { "@type": "Organization", "@id": "https://ecsys.com.br/#org", "name": "ecSys", "url": "https://ecsys.com.br/" },
       "telephone": "+55-47-93384-9494",
       "address": { "@type": "PostalAddress", "addressLocality": "Timbó", "addressRegion": "SC", "addressCountry": "BR" },
       "areaServed": "BR",
@@ -1094,6 +1095,13 @@ footer{border-top:1px solid var(--line);padding-block:40px calc(40px + env(safe-
             <option>Outros</option>
           </select>
         </label>
+        <label for="f_origem">Como nos conheceu?
+          <select id="f_origem">
+            <option value="">Escolha uma opção</option>
+            <option>Google</option><option>ChatGPT</option><option>Gemini</option><option>Copilot</option><option>Perplexity</option><option>Claude</option>
+            <option>YouTube ou redes sociais</option><option>Indicação</option><option>Outro</option>
+          </select>
+        </label>
         <label for="f_msg">Mensagem<textarea id="f_msg" placeholder="Conte um pouco sobre o seu negócio"></textarea></label>
         <input id="f_site" class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
         <button class="btn btn-pri" type="submit">Enviar mensagem</button>
@@ -1269,15 +1277,18 @@ function enviarLead(){
   if (!nome || !email){ fb.style.color = 'var(--rose)'; fb.textContent = 'Preencha ao menos o nome e o e-mail.'; return; }
   if ((ddd || tel) && (ddd.length !== 2 || tel.length < 8 || tel.length > 9)){ fb.style.color = 'var(--rose)'; fb.textContent = 'Confira o telefone: DDD com 2 números e telefone com 8 ou 9.'; return; }
   var telefone = tel ? '(' + ddd + ') ' + tel.slice(0, tel.length - 4) + '-' + tel.slice(-4) : '';
-  var msgEnvio = telefone ? 'Telefone/WhatsApp: ' + telefone + '\n\n' + (msg || '-') : msg;
+  var origemLead = v('f_origem');
+  var msgCorpo = (origemLead ? 'Como nos conheceu: ' + origemLead + '\n\n' : '') + (msg || '-');
+  var msgEnvio = telefone ? 'Telefone/WhatsApp: ' + telefone + '\n\n' + msgCorpo : msgCorpo;
   fb.style.color = 'var(--muted)'; fb.textContent = 'Enviando…';
   fetch(API_CONTATO, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ nome:nome, email:email, empresa:empresa, telefone:telefone, uso:uso, terminais:term, mensagem:msgEnvio, website:hp }) })
   .then(function(r){
     if (!r.ok) throw new Error('http ' + r.status);
     fb.style.color = 'var(--mint)'; fb.textContent = 'Mensagem enviada. Em breve entraremos em contato.';
-    medir('generate_lead', { metodo: 'formulario', interesse: uso || 'nao informado' });
+    medir('generate_lead', { metodo: 'formulario', interesse: uso || 'nao informado', como_conheceu: origemLead || 'nao informado' });
     ['f_nome','f_email','f_empresa','f_term','f_ddd','f_tel','f_msg'].forEach(function(id){ document.getElementById(id).value = ''; });
     document.getElementById('f_uso').selectedIndex = 0;
+    document.getElementById('f_origem').selectedIndex = 0;
   }).catch(function(){
     fb.style.color = 'var(--rose)';
     fb.innerHTML = 'Não foi possível enviar agora. Tente de novo em instantes ou fale pelo WhatsApp: <a href="https://wa.me/5547933849494" target="_blank" rel="noopener">(47) 93384-9494</a>.';
