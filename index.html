@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<script src="/assets/js/consentimento.js" data-ga="G-E6VHT3XY3V" data-host="ecoarplay.com.br"></script>
+<script defer src="/assets/js/consentimento.js" data-ga="G-E6VHT3XY3V" data-host="ecoarplay.com.br"></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Rádio indoor para lojas: música ambiente e spots | EcoarPlay</title>
@@ -132,13 +132,14 @@
   --ink:#0F1B2D;        /* texto e faixas escuras */
   --muted:#53647B;      /* texto secundário */
   --line:#D6DFEA;       /* divisórias */
-  --sky:#1C7BE0;        /* azul da marca (do logo) */
+  --sky:#1769C9;        /* azul da marca (do logo); escurecido em 29/12/2026 para contraste AA (era #1C7BE0) */
   --sky-2:#5AAEF7;      /* azul claro da marca */
   --sky-soft:#E1EEFC;   /* fundo de destaque azul */
   --amber:#E89A06;      /* campanhas/spots: "no ar" */
   --amber-soft:#FFF1D6;
-  --mint:#14995F;       /* online */
-  --rose:#D9485F;       /* offline */
+  --mint:#0F7A4B;       /* online (era #14995F; contraste AA) */
+  --rose:#C2344C;       /* offline (era #D9485F; contraste AA) */
+  --amber-ink:#8A5A00;  /* texto em âmbar (contraste AA) */
   --band:#0F1B2D;       /* faixa escura (Criador de Áudios) */
   --band-fg:#EAF1F9;
   --band-muted:#9FB1C7;
@@ -155,7 +156,7 @@
   :root:not([data-theme="light"]){
     --paper:#0C1524; --surface:#121E31; --ink:#E8EEF6; --muted:#93A4BA; --line:#22324A;
     --sky:#4AA3FF; --sky-2:#7CC0FF; --sky-soft:#13304F; --amber:#FFB938; --amber-soft:#3A2A0A;
-    --mint:#34C88A; --rose:#F27088;
+    --mint:#34C88A; --rose:#F27088; --amber-ink:#FFB938;
     --band:#081020; --band-fg:#EAF1F9; --band-muted:#9FB1C7; --band-line:#1E2F48; --band-surface:#111F35;
     --on-sky:#06121F;
     --shadow:0 1px 2px rgba(0,0,0,.3), 0 16px 40px -16px rgba(0,0,0,.6);
@@ -165,7 +166,7 @@
 :root[data-theme="dark"]{
   --paper:#0C1524; --surface:#121E31; --ink:#E8EEF6; --muted:#93A4BA; --line:#22324A;
   --sky:#4AA3FF; --sky-2:#7CC0FF; --sky-soft:#13304F; --amber:#FFB938; --amber-soft:#3A2A0A;
-  --mint:#34C88A; --rose:#F27088;
+  --mint:#34C88A; --rose:#F27088; --amber-ink:#FFB938;
   --band:#081020; --band-fg:#EAF1F9; --band-muted:#9FB1C7; --band-line:#1E2F48; --band-surface:#111F35;
   --on-sky:#06121F;
   --shadow:0 1px 2px rgba(0,0,0,.3), 0 16px 40px -16px rgba(0,0,0,.6);
@@ -189,7 +190,7 @@ section{scroll-margin-top:72px}
 .lead{font-size:clamp(17px,1.6vw,19px);color:var(--muted);max-width:58ch}
 .sec-head{display:grid;gap:16px;margin-bottom:clamp(36px,5vw,56px)}
 .tag{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;color:var(--sky);background:var(--sky-soft);padding:5px 12px;border-radius:999px;width:fit-content}
-.tag.new{color:var(--amber);background:var(--amber-soft)}
+.tag.new{color:var(--amber-ink);background:var(--amber-soft)}
 .tag .dot{width:7px;height:7px;border-radius:50%;background:currentColor}
 .num{font-variant-numeric:tabular-nums}
 
@@ -199,7 +200,7 @@ section{scroll-margin-top:72px}
 .btn-pri:hover{background:var(--sky-2)}
 .btn-sec{border-color:var(--line);color:var(--ink);background:transparent}
 .btn-sec:hover{border-color:var(--sky);color:var(--sky)}
-.btn-wa{background:#1FAF55;color:#fff}
+.btn-wa{background:#158040;color:#fff}
 .btn-wa:hover{background:#18964A}
 
 /* NAV */
@@ -213,7 +214,7 @@ section{scroll-margin-top:72px}
 .nav ul{display:flex;gap:4px;list-style:none;margin:0 0 0 auto;padding:0 0 0 16px}
 .nav ul a{display:block;white-space:nowrap;padding:8px 10px;border-radius:8px;color:var(--muted);text-decoration:none;font-weight:500;font-size:15px}
 .nav ul a:hover{color:var(--ink);background:var(--sky-soft)}
-.nav ul a.novo::after{content:"novo";margin-left:6px;font-size:11px;font-weight:700;color:var(--amber);vertical-align:2px}
+.nav ul a.novo::after{content:"novo";margin-left:6px;font-size:11px;font-weight:700;color:var(--amber-ink);vertical-align:2px}
 .nav-actions{display:flex;align-items:center;gap:8px}
 .icon-btn{width:40px;height:40px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer}
 .icon-btn svg{width:18px;height:18px}
@@ -339,7 +340,7 @@ section{scroll-margin-top:72px}
 .pill::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .pill.ok{color:var(--mint);background:color-mix(in srgb, var(--mint) 14%, transparent)}
 .pill.off{color:var(--rose);background:color-mix(in srgb, var(--rose) 14%, transparent)}
-.pill.wait{color:var(--amber);background:color-mix(in srgb, var(--amber) 16%, transparent)}
+.pill.wait{color:var(--amber-ink);background:color-mix(in srgb, var(--amber) 16%, transparent)}
 .pill.sky{color:var(--sky);background:var(--sky-soft)}
 .sched{display:grid;gap:6px}
 .sched-row{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:9px}
@@ -569,7 +570,7 @@ footer{border-top:1px solid var(--line);padding-block:40px calc(40px + env(safe-
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="brand" href="#topo" aria-label="EcoarPlay, início"><img src="favicon.png" alt="" width="34" height="34"><span class="brand-name">Ecoar<b>Play</b></span></a>
+    <a class="brand" href="#topo" aria-label="EcoarPlay, início"><img src="assets/img/logo-68.png" alt="" width="34" height="34"><span class="brand-name">Ecoar<b>Play</b></span></a>
     <ul id="menu">
       <li><a href="#segmentos">Segmentos</a></li>
       <li><a href="#plataforma">Plataforma</a></li>
@@ -613,7 +614,7 @@ footer{border-top:1px solid var(--line);padding-block:40px calc(40px + env(safe-
         <div class="grade-title"><span class="onair">No ar</span> Programação de hoje <span class="grade-loja">Loja Centro · exemplo</span></div>
         <div class="now"><span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div><b id="nowWhat">Pop leve</b> <span id="nowNext">· próxima campanha em 6 min</span></div></div>
       </div>
-      <div class="grade-scroll">
+      <div class="grade-scroll" tabindex="0" role="region" aria-label="Programação do dia (role para os lados)">
         <div class="grade-body" id="gradeBody">
           <div></div>
           <div class="hours" id="hours"></div>
@@ -667,9 +668,9 @@ footer{border-top:1px solid var(--line);padding-block:40px calc(40px + env(safe-
       <p class="lead">Som ambiente e comunicação pensados para o ritmo de cada lugar.</p>
     </div>
     <div class="segs">
-      <div class="seg"><h3>Supermercados</h3><p>Ofertas do açougue, da padaria e do hortifrúti nos horários de maior movimento, chamadas de funcionários e avisos do estacionamento. <a href="blog/radio-indoor-para-supermercado/">Ver o guia</a></p></div>
-      <div class="seg"><h3>Farmácias e drogarias</h3><p>Música tranquila, campanhas de saúde e de marcas parceiras e avisos sobre serviços como aplicação e aferição. <a href="blog/radio-indoor-para-farmacia/">Ver o guia</a></p></div>
-      <div class="seg"><h3>Academias</h3><p>Mais energia nos horários de pico, avisos de aulas e horários e campanhas de matrícula e indicação. <a href="blog/radio-indoor-para-academia/">Ver o guia</a></p></div>
+      <div class="seg"><h3>Supermercados</h3><p>Ofertas do açougue, da padaria e do hortifrúti nos horários de maior movimento, chamadas de funcionários e avisos do estacionamento. <a href="blog/radio-indoor-para-supermercado/">Ver o guia de rádio indoor para supermercado</a></p></div>
+      <div class="seg"><h3>Farmácias e drogarias</h3><p>Música tranquila, campanhas de saúde e de marcas parceiras e avisos sobre serviços como aplicação e aferição. <a href="blog/radio-indoor-para-farmacia/">Ver o guia de rádio indoor para farmácia</a></p></div>
+      <div class="seg"><h3>Academias</h3><p>Mais energia nos horários de pico, avisos de aulas e horários e campanhas de matrícula e indicação. <a href="blog/radio-indoor-para-academia/">Ver o guia de rádio indoor para academia</a></p></div>
       <div class="seg"><h3>Lojas e franquias</h3><p>O mesmo som em todas as unidades, lançamentos e liquidações em todas as lojas de uma vez e campanhas só onde fizer sentido.</p></div>
       <div class="seg"><h3>Clínicas e atendimento ao público</h3><p>Sala de espera mais calma, mensagens institucionais e orientações para quem aguarda o atendimento.</p></div>
       <div class="seg"><h3>Restaurantes e cafés</h3><p>Um estilo para o almoço, outro para o fim de tarde e a noite, e chamadas para o prato do dia e o delivery.</p></div>
@@ -808,7 +809,7 @@ footer{border-top:1px solid var(--line);padding-block:40px calc(40px + env(safe-
       <div class="player">
         <div class="player-bar"><span>EcoarPlay</span><span>conectado</span></div>
         <div class="player-body">
-          <div class="player-top"><img src="favicon.png" alt=""><div><strong>Loja Centro</strong><span>Rede Bom Preço</span></div></div>
+          <div class="player-top"><img src="favicon.png" alt="" width="56" height="56"><div><strong>Loja Centro</strong><span>Rede Bom Preço</span></div></div>
           <div class="player-now"><small>Tocando agora</small><b>Manhã de domingo</b><span>Pop leve</span></div>
           <div><div class="player-wave" id="pWave"></div><div class="player-prog"><span>1:48</span><span>3:32</span></div></div>
           <div class="player-next">
@@ -880,7 +881,7 @@ footer{border-top:1px solid var(--line);padding-block:40px calc(40px + env(safe-
 
     <div class="formatos">
       <h3>Formatos</h3>
-      <div class="tbl-wrap">
+      <div class="tbl-wrap" tabindex="0" role="region" aria-label="Tabela de preços (role para os lados)">
         <table>
           <thead><tr><th scope="col">Formato</th><th scope="col">Para quê</th><th scope="col">Texto até</th><th scope="col">O que vem junto</th></tr></thead>
           <tbody>
@@ -958,7 +959,7 @@ footer{border-top:1px solid var(--line);padding-block:40px calc(40px + env(safe-
       <div class="serv">
         <h3>Locução profissional e jingles<small>Contratação direta com o parceiro</small></h3>
         <p>Para campanhas com locutor humano, trilhas exclusivas e jingles cantados, indicamos a Agência Yes!, especializada em áudio para o varejo.</p>
-        <div class="side"><img src="assets/img/parceiros/agencia-yes.png" alt="Agência Yes!" height="44"></div>
+        <div class="side"><img src="assets/img/parceiros/agencia-yes.png" alt="Agência Yes!" width="36" height="44"></div>
       </div>
     </div>
   </div>
@@ -970,7 +971,7 @@ footer{border-top:1px solid var(--line);padding-block:40px calc(40px + env(safe-
     <div class="duo">
       <div class="cliente">
         <h2 class="h2">Quem já ecoa com a gente</h2>
-        <div class="cliente-logo"><img src="assets/img/clientes/conasa.png" alt="Conasa Águas de Itapema" height="48"></div>
+        <div class="cliente-logo"><img src="assets/img/clientes/conasa.png" alt="Conasa Águas de Itapema" width="179" height="48"></div>
         <p><strong>Conasa Águas de Itapema</strong>, concessionária de saneamento de Itapema (SC), usa o EcoarPlay com curadoria musical no salão de atendimento.</p>
         <p><a href="https://aguasdeitapema.com.br" target="_blank" rel="noopener">aguasdeitapema.com.br</a></p>
       </div>
@@ -1113,7 +1114,7 @@ footer{border-top:1px solid var(--line);padding-block:40px calc(40px + env(safe-
 <footer>
   <div class="wrap">
     <div class="foot">
-      <a class="brand" href="#topo"><img src="favicon.png" alt="" width="30" height="30"><span class="brand-name">Ecoar<b>Play</b></span></a>
+      <a class="brand" href="#topo"><img src="assets/img/logo-68.png" alt="" width="30" height="30"><span class="brand-name">Ecoar<b>Play</b></span></a>
       <nav aria-label="Rodapé">
         <a href="#paraquem">Para quem</a><a href="#segmentos">Segmentos</a><a href="#plataforma">Plataforma</a><a href="#criador">Criador de Áudios</a><a href="#avulso">Áudio avulso</a><a href="#servicos">Serviços</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a><a href="blog/">Blog</a><a href="https://www.youtube.com/@EcoarPlay" target="_blank" rel="noopener">YouTube</a><a href="https://www.linkedin.com/company/ecoarplay/" target="_blank" rel="noopener">LinkedIn</a>
       </nav>
