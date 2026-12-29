@@ -19,7 +19,11 @@
 - Assessoria ECAD: orientação para cadastro e regularização da execução pública de música (o licenciamento é do estabelecimento).
 
 ## Planos da plataforma
-- Valor por terminal ativo, por faixa de terminais (mensal, anual, licença perpétua). Teste grátis e demonstração disponíveis.
+- Valor por terminal (loja/unidade) ativo, por faixa de terminais. Tabela publicada em https://ecoarplay.com.br/#planos, que se atualiza sozinha; os valores abaixo são de 29/12/2026.
+- 1 a 50 terminais, por terminal por mês: R$ 64,90 no plano mensal, R$ 62,50 semestral, R$ 59,90 anual, R$ 56,90 bienal. Licença perpétua: R$ 840,00 por terminal + sustentação de R$ 15,00 por mês.
+- 51 a 300 terminais: R$ 34,90 mensal, R$ 32,50 semestral, R$ 29,90 anual, R$ 26,90 bienal. Licença perpétua: R$ 620,00 + R$ 12,50 por mês.
+- Acima de 300 terminais: sob consulta.
+- Teste grátis e demonstração disponíveis.
 
 ## Páginas
 - [Página inicial](https://ecoarplay.com.br/)
