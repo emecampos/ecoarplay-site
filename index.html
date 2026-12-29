@@ -60,17 +60,18 @@
     },
     {
       "@type": "SoftwareApplication",
+      "@id": "https://ecoarplay.com.br/#software",
       "name": "EcoarPlay",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "Web, Windows, Linux",
       "inLanguage": "pt-BR",
       "url": "https://ecoarplay.com.br/",
       "publisher": { "@id": "https://ecoarplay.com.br/#org" },
-      "description": "Rádio indoor para estabelecimentos comerciais: música ambiente, spots e avisos programados por horário e unidade, monitoramento dos players e relatório de execução musical.",
-      "offers": { "@type": "Offer", "priceCurrency": "BRL", "category": "SaaS" }
+      "description": "Rádio indoor para estabelecimentos comerciais: música ambiente, spots e avisos programados por horário e unidade, monitoramento dos players e relatório de execução musical."
     },
     {
       "@type": "Service",
+      "@id": "https://ecoarplay.com.br/#criador-de-audios",
       "name": "Criador de Áudios",
       "serviceType": "Criação de spots, vinhetas e avisos com locução para lojas",
       "provider": { "@id": "https://ecoarplay.com.br/#org" },
@@ -84,6 +85,7 @@
     },
     {
       "@type": "Service",
+      "@id": "https://ecoarplay.com.br/#spot-avulso",
       "name": "Spot avulso para loja",
       "serviceType": "Spot ou locução avulsa, sem assinatura",
       "provider": { "@id": "https://ecoarplay.com.br/#org" },
@@ -92,6 +94,7 @@
     },
     {
       "@type": "Service",
+      "@id": "https://ecoarplay.com.br/#curadoria",
       "name": "Curadoria musical para empresas",
       "serviceType": "Escolha de estilo, seleção e gerenciamento de música ambiente",
       "provider": { "@id": "https://ecoarplay.com.br/#org" },
@@ -99,6 +102,7 @@
     },
     {
       "@type": "Service",
+      "@id": "https://ecoarplay.com.br/#assessoria-ecad",
       "name": "Assessoria ECAD",
       "serviceType": "Regularização da execução pública de música em estabelecimentos",
       "provider": { "@id": "https://ecoarplay.com.br/#org" },
@@ -1121,7 +1125,7 @@ footer{border-top:1px solid var(--line);padding-block:40px calc(40px + env(safe-
         <a href="#paraquem">Para quem</a><a href="#segmentos">Segmentos</a><a href="#plataforma">Plataforma</a><a href="#criador">Criador de Áudios</a><a href="#avulso">Áudio avulso</a><a href="#servicos">Serviços</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a><a href="blog/">Blog</a><a href="https://www.youtube.com/@EcoarPlay" target="_blank" rel="noopener">YouTube</a><a href="https://www.linkedin.com/company/ecoarplay/" target="_blank" rel="noopener">LinkedIn</a>
       </nav>
     </div>
-    <div class="foot-bottom"><span>© <span id="anoAtual">2026</span> EcoarPlay Tecnologia em Mídias Indoor &middot; Um produto <a class="ecsys" href="https://ecsys.com.br" target="_blank" rel="noopener">ecSys</a></span><span>Timbó, Santa Catarina</span></div>
+    <div class="foot-bottom"><span>© <span id="anoAtual">2026</span> EcoarPlay Tecnologia em Mídias Indoor &middot; Um produto <a class="ecsys" href="https://ecsys.com.br" target="_blank" rel="noopener">ecSys</a></span><span>Timbó, Santa Catarina &middot; <a href="/privacidade/">Política de privacidade</a></span></div>
   </div>
 </footer>
 
@@ -1246,14 +1250,28 @@ document.getElementById('videoBtn').addEventListener('click', function(){
   box.innerHTML = '<iframe src="https://www.youtube-nocookie.com/embed/x_eD2cL5SPY?rel=0&autoplay=1" title="EcoarPlay Player em ação" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>';
 });
 
+// ===== Origem da visita (sem dados pessoais) =====
+var ORIGEM_VISITA = (function(){
+  function ler(st, k){ try { return JSON.parse(st.getItem(k) || 'null'); } catch(e){ return null; } }
+  function gravar(st, k, v){ try { st.setItem(k, JSON.stringify(v)); } catch(e){} }
+  var q = {}; try { new URLSearchParams(location.search).forEach(function(v, k){ q[k] = v; }); } catch(e){}
+  var ref = ''; try { ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, '') : ''; } catch(e){}
+  if (ref && ref === location.hostname.replace(/^www\./, '')) ref = '';
+  var agora = { fonte: q.utm_source || ref || 'direto', meio: q.utm_medium || (q.gclid ? 'cpc' : (ref ? 'referencia' : '')), campanha: q.utm_campaign || '', site_anterior: ref, entrada: location.pathname, data: new Date().toISOString().slice(0, 10) };
+  var primeira = ler(localStorage, 'ec_origem_primeira'); if (!primeira) { primeira = agora; gravar(localStorage, 'ec_origem_primeira', agora); }
+  var sessao = ler(sessionStorage, 'ec_origem_sessao'); if (!sessao) { sessao = agora; gravar(sessionStorage, 'ec_origem_sessao', agora); }
+  function txt(o){ return [o.fonte, o.meio, o.campanha].filter(Boolean).join(' / ') + ' (entrada ' + o.entrada + ', ' + o.data + ')'; }
+  return { primeira: primeira, sessao: sessao,
+    texto: function(){ return 'Origem técnica: primeira visita ' + txt(primeira) + '; esta visita ' + txt(sessao); },
+    ga: function(){ return { fonte_primeira: primeira.fonte, fonte_sessao: sessao.fonte, campanha: sessao.campanha || primeira.campanha || '' }; } };
+})();
 // ===== Medição de contatos (Google Analytics / Google Ads) =====
 function medir(evento, dados){ try { if (typeof gtag === 'function') gtag('event', evento, dados || {}); } catch(e){} }
 document.addEventListener('click', function(e){
   var a = e.target.closest ? e.target.closest('a[href*="wa.me"]') : null;
   if (!a) return;
   var sec = a.closest('section'); var origem = a.classList.contains('wa-float') ? 'botao_flutuante' : (sec && sec.id ? sec.id : 'outro');
-  medir('generate_lead', { metodo: 'whatsapp', origem: origem });
-  medir('clique_whatsapp', { origem: origem });
+  medir('clique_whatsapp', Object.assign({ origem: origem }, ORIGEM_VISITA.ga()));
 });
 
 // ===== Botões que já escolhem o assunto do formulário =====
@@ -1279,17 +1297,20 @@ function enviarLead(){
   var telefone = tel ? '(' + ddd + ') ' + tel.slice(0, tel.length - 4) + '-' + tel.slice(-4) : '';
   var origemLead = v('f_origem');
   var msgCorpo = (origemLead ? 'Como nos conheceu: ' + origemLead + '\n\n' : '') + (msg || '-');
-  var msgEnvio = telefone ? 'Telefone/WhatsApp: ' + telefone + '\n\n' + msgCorpo : msgCorpo;
+  var msgEnvio = (telefone ? 'Telefone/WhatsApp: ' + telefone + '\n\n' + msgCorpo : msgCorpo) + '\n\n' + ORIGEM_VISITA.texto();
+  var btn = document.querySelector('#leadForm button[type=submit]'); if (btn && btn.disabled) return; if (btn) btn.disabled = true;
   fb.style.color = 'var(--muted)'; fb.textContent = 'Enviando…';
   fetch(API_CONTATO, { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ nome:nome, email:email, empresa:empresa, telefone:telefone, uso:uso, terminais:term, mensagem:msgEnvio, website:hp }) })
   .then(function(r){
     if (!r.ok) throw new Error('http ' + r.status);
     fb.style.color = 'var(--mint)'; fb.textContent = 'Mensagem enviada. Em breve entraremos em contato.';
-    medir('generate_lead', { metodo: 'formulario', interesse: uso || 'nao informado', como_conheceu: origemLead || 'nao informado' });
+    if (btn) btn.disabled = false;
+    medir('generate_lead', Object.assign({ metodo: 'formulario', site: 'ecoarplay', interesse: uso || 'nao informado', como_conheceu: origemLead || 'nao informado' }, ORIGEM_VISITA.ga()));
     ['f_nome','f_email','f_empresa','f_term','f_ddd','f_tel','f_msg'].forEach(function(id){ document.getElementById(id).value = ''; });
     document.getElementById('f_uso').selectedIndex = 0;
     document.getElementById('f_origem').selectedIndex = 0;
   }).catch(function(){
+    if (btn) btn.disabled = false;
     fb.style.color = 'var(--rose)';
     fb.innerHTML = 'Não foi possível enviar agora. Tente de novo em instantes ou fale pelo WhatsApp: <a href="https://wa.me/5547933849494" target="_blank" rel="noopener">(47) 93384-9494</a>.';
   });
